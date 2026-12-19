@@ -1,4 +1,3 @@
-
 name: STQA OEL - Automated Testing
 
 on:
@@ -19,6 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Setup Chrome
+        uses: browser-actions/setup-chrome@v1
+
       - name: Install Dependencies
         run: |
           pip install -r requirements.txt
@@ -29,4 +31,3 @@ jobs:
           AE_PASSWORD: ${{ secrets.AE_PASSWORD }}
         run: |
           pytest -v -s test_selenium.py test_api.py --tb=short
-
