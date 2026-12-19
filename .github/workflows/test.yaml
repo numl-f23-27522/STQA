@@ -1,0 +1,32 @@
+
+name: STQA OEL - Automated Testing
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Run Selenium and API Tests
+        env:
+          AE_EMAIL: ${{ secrets.AE_EMAIL }}
+          AE_PASSWORD: ${{ secrets.AE_PASSWORD }}
+        run: |
+          pytest -v -s test_selenium.py test_api.py --tb=short
+
